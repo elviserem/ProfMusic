@@ -1,73 +1,83 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profesor de Música - [Tu Nombre]</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; color: #333; }
-    header { background: #4a148c; color: white; padding: 1em 2em; text-align: center; }
-    nav { background: #6a1b9a; text-align: center; padding: 0.5em 0; }
-    nav a { color: white; margin: 0 1em; text-decoration: none; font-weight: bold; }
-    section { padding: 2em; }
-    footer { background: #4a148c; color: white; text-align: center; padding: 1em; margin-top: 2em; }
-    .card { background: white; padding: 1em; margin: 1em 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-    .section-title { color: #4a148c; font-size: 1.5em; margin-bottom: 0.5em; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Asistencia - Iglesia Alianza Cristiana y Misionera de Yanag</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Profesor de Música - [Tu Nombre]</h1>
-    <p>Inspirando a través de la música en el aula y la comunidad</p>
-  </header>
+    <div class="container">
+        <h1>Control de Asistencia</h1>
+        <h2>Iglesia Alianza Cristiana y Misionera de Yanag</h2>
 
-  <nav>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#clases">Clases</a>
-    <a href="#recursos">Recursos</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+        <div class="form-container">
+            <h3>Registrar Nuevo Miembro</h3>
+            <form id="member-form">
+                <div class="form-group">
+                    <label for="fullname">Nombres y Apellidos:</label>
+                    <input type="text" id="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Edad:</label>
+                    <input type="number" id="age" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Celular:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Dirección:</label>
+                    <input type="text" id="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Fecha de Nacimiento:</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="children">Hijos (cantidad):</label>
+                    <input type="number" id="children" min="0" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="marital-status">Estado Civil:</label>
+                    <select id="marital-status" required>
+                        <option value="Soltero/a">Soltero/a</option>
+                        <option value="Casado/a">Casado/a</option>
+                        <option value="Viudo/a">Viudo/a</option>
+                        <option value="Divorciado/a">Divorciado/a</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="photo">Foto:</label>
+                    <input type="file" id="photo" accept="image/*">
+                </div>
+                <button type="submit">Agregar Miembro</button>
+            </form>
+        </div>
 
-  <section id="sobre-mi">
-    <div class="card">
-      <h2 class="section-title">Sobre mí</h2>
-      <p>Soy docente de música con experiencia en escuelas rurales y urbanas. Mi enfoque incluye el uso de instrumentos tradicionales, tecnología musical, y metodologías participativas para formar estudiantes creativos, sensibles y con identidad cultural.</p>
+        <div class="table-container">
+            <h3>Miembros Registrados</h3>
+            <table id="members-table">
+                <thead>
+                    <tr>
+                        <th>Foto</th>
+                        <th>Nombres y Apellidos</th>
+                        <th>Edad</th>
+                        <th>Celular</th>
+                        <th>Dirección</th>
+                        <th>Fec. Nacimiento</th>
+                        <th>Hijos</th>
+                        <th>Estado Civil</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Las filas de los miembros se agregarán aquí -->
+                </tbody>
+            </table>
+        </div>
     </div>
-  </section>
 
-  <section id="clases">
-    <div class="card">
-      <h2 class="section-title">Clases y sesiones</h2>
-      <ul>
-        <li>Educación musical para secundaria y primaria</li>
-        <li>Talleres de instrumentos (quena, zampoña, guitarra, percusión)</li>
-        <li>Proyectos interdisciplinarios y artísticos</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="recursos">
-    <div class="card">
-      <h2 class="section-title">Recursos educativos</h2>
-      <ul>
-        <li><a href="#">Audios de instrumentos tradicionales</a></li>
-        <li><a href="#">Partituras y arreglos</a></li>
-        <li><a href="#">Sesiones de aprendizaje (descarga PDF)</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="contacto">
-    <div class="card">
-      <h2 class="section-title">Contacto</h2>
-      <p>Email: <a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a></p>
-      <p>Teléfono: 999-999-999</p>
-    </div>
-  </section>
-
-  <footer>
-    <p>&copy; 2025 Profesor de Música - Todos los derechos reservados.</p>
-  </footer>
+    <script src="app.js"></script>
 </body>
 </html>
